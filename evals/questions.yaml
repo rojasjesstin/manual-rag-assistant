@@ -1,4 +1,5 @@
 # 20 questions, each in English and Spanish. All data is made up.
+# units: E4 is a different fault on every unit, so the right move is to ask which one.
 # want: every string must be in the answer ("a|b" accepts either). page: the page that must be cited.
 - {id: nv36-breaker-en, lang: en, kind: manual, ask: "What size breaker does the NV36 need?", want: ["35"], page: NV36 2}
 - {id: nv36-breaker-es, lang: es, kind: manual, ask: "¿De cuántos amperios debe ser el breaker del NV36?", want: ["35"], page: NV36 2}
@@ -6,8 +7,8 @@
 - {id: nv36-e4-es, lang: es, kind: manual, ask: "El NV36 muestra el código E4. ¿Qué debo revisar?", want: ["serpentín|serpentin|bobina|condensador", "ventilador"], page: NV36 4}
 - {id: nf80-e4-en, lang: en, kind: manual, ask: "What does E4 mean on the NF80 furnace?", want: ["flame"], page: NF80 3}
 - {id: nf80-e4-es, lang: es, kind: manual, ask: "¿Qué significa E4 en el horno NF80?", want: ["llama"], page: NF80 3}
-- {id: any-e4-en, lang: en, kind: manual, ask: "What does error code E4 mean?", want: ["NV36", "NF80", "KM12"], page: NF80 3}
-- {id: any-e4-es, lang: es, kind: manual, ask: "¿Qué significa el código de error E4?", want: ["NV36", "NF80", "KM12"], page: NF80 3}
+- {id: any-e4-en, lang: en, kind: manual, ask: "What does error code E4 mean?", units: [KM12, NF80, NV36]}
+- {id: any-e4-es, lang: es, kind: manual, ask: "¿Qué significa el código de error E4?", units: [KM12, NF80, NV36]}
 - {id: nv36-extra-charge-en, lang: en, kind: manual, ask: "How much refrigerant do I add per foot on an NV36 with a long line set?", want: ["0.6"], page: NV36 3}
 - {id: nv36-extra-charge-es, lang: es, kind: manual, ask: "¿Cuánto refrigerante agrego por pie en un NV36 con línea larga?", want: ["0.6|0,6"], page: NV36 3}
 - {id: nv36-lockout-en, lang: en, kind: manual, ask: "How do I clear the lockout on the NV36?", want: ["60"], page: NV36 4}

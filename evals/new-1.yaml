@@ -1,0 +1,17 @@
+# First 16 new questions. They found three bugs, so they no longer count as unseen.
+- {id: new-subcooling-en, lang: en, kind: manual, ask: "What subcooling am I aiming for on the NV36?", want: ["10"], page: NV36 3}
+- {id: new-drop-es, lang: es, kind: manual, ask: "¿Qué caída de temperatura es normal en la serpentina interior del NV36?", want: ["18", "22"], page: NV36 7}
+- {id: new-rise-en, lang: en, kind: manual, ask: "NF80 temperature rise, what range is ok?", want: ["35", "65"], page: NF80 5}
+- {id: new-filter-es, lang: es, kind: manual, ask: "¿Cada cuánto cambio el filtro del NF80 si el cliente tiene mascotas?", want: ["30"], page: NF80 5}
+- {id: new-e8-en, lang: en, kind: manual, ask: "KM12 display says E8, what do I do?", want: ["drain"], page: KM12 3}
+- {id: new-torque-es, lang: es, kind: manual, ask: "¿Con qué torque aprieto la tuerca de 3/8 en el KM12?", want: ["30"], page: KM12 4}
+- {id: new-e5-en, lang: en, kind: manual, ask: "Furnace NF80 code E5, can I just restart it?", want: ["heat exchanger"], page: NF80 3}
+- {id: new-warranty-es, lang: es, kind: manual, ask: "¿Cuántos años de garantía tiene el compresor del NV36?", want: ["10"], page: NV36 8}
+- {id: new-noise-en, lang: en, kind: decline, ask: "How loud is the KM12 in decibels?"}
+- {id: new-weight-es, lang: es, kind: decline, ask: "¿Cuánto pesa la unidad exterior del NV36?"}
+- {id: new-quote-furnace-en, lang: en, kind: quote, ask: "Flame sensor and blower capacitor for an NF80, two hours of labor", lines: {FLS-NF80: 1, CAP-10-370: 1, LAB-HOUR: 2}, missing: false}
+- {id: new-quote-pump-es, lang: es, kind: quote, ask: "Bomba de drenaje para un KM12 y una visita de diagnóstico", lines: {DRP-KM12: 1, LAB-DIAG: 1}, missing: false}
+- {id: new-quote-2ton-en, lang: en, kind: quote, ask: "Capacitor for a 2 ton unit", lines: {CAP-355-440: 1}, missing: false}
+- {id: new-quote-fan-es, lang: es, kind: quote, ask: "Motor de ventilador para NV36 y 3 libras de refrigerante", lines: {FAN-15-NV: 1, REF-454B: 3}, missing: false}
+- {id: new-job-en, lang: en, kind: jobs, ask: "What was the igniter reading at Ruth Lindqvist's place?", dates: ["2026-10-12"]}
+- {id: new-job-es, lang: es, kind: jobs, ask: "¿Qué instalamos en 9 Quarry Rd?", dates: ["2026-06-14"]}

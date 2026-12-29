@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manual assistant</title>
+<style>
+  /* Thermostat wire colors: yellow, green, blue, red. One per job, used only on the strip and the rule it feeds. */
+  :root {
+    --ink: #10293d; --soft: #4b6172; --line: #b9c6cf; --panel: #e9eff2; --paper: #fff;
+    --y: #f0b400; --g: #1f8a55; --b: #2467b3; --r: #c4321f; --wire: var(--y);
+    --head: "DIN Alternate", Bahnschrift, "Roboto Condensed", "Arial Narrow", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.5 system-ui, sans-serif;
+         padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
+  main { max-width: 40rem; margin: 0 auto; padding: 1.25rem 1.125rem; }
+  h1 { font: 700 2rem/1.1 var(--head); margin: 0 0 1rem; text-wrap: balance; }
+  h2 { font: 700 1.25rem/1.25 var(--head); margin: 1.75rem 0 .5rem; }
+  p { margin: .5rem 0; } a { color: var(--b); }
+  textarea, select { width: 100%; font: inherit; color: inherit; background: var(--paper);
+                     border: 2px solid var(--ink); border-radius: 4px; padding: .75rem; }
+  textarea { min-height: 5.5rem; resize: vertical; display: block; }
+  label { display: block; margin: .875rem 0 .25rem; color: var(--soft); }
+  button, .pick { font: 700 1.125rem/1.2 var(--head); min-height: 3.25rem; padding: .75rem 1.125rem; border-radius: 4px;
+                  border: 2px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
+  .main { background: var(--ink); color: var(--paper); }
+  button:disabled { opacity: .55; cursor: wait; }
+  .row { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: .875rem; }
+  .row .main { flex: 1; }
+  .pick { display: inline-flex; align-items: center; margin: 0; }
+  .pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  :focus-visible, .pick:focus-within { outline: 3px solid var(--b); outline-offset: 2px; }
+  .result { margin-top: 1.5rem; border-left: 6px solid var(--wire); padding-left: 1rem; }
+  .answer { font-size: 1.1875rem; white-space: pre-line; overflow-wrap: anywhere; }
+  .warn { border-left-color: var(--r); } .warn strong { color: var(--r); }
+  details { border-top: 1px solid var(--line); padding: .25rem 0; }
+  summary { cursor: pointer; padding: .625rem 0; font-weight: 600; }
+  details p { color: var(--soft); overflow-wrap: anywhere; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  td, th { text-align: left; padding: .625rem .5rem .625rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:last-child, th:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
+  tfoot td { font: 700 1.25rem var(--head); border-bottom: 0; }
+  ul { list-style: none; margin: 0; padding: 0; } li { border-top: 1px solid var(--line); padding: .75rem 0; }
+  .muted { color: var(--soft); }
+  /* The menu is a thermostat terminal block: a wire runs down into the screw of the job you are on. */
+  nav { position: fixed; inset: auto 0 0; background: var(--panel); border-top: 2px solid var(--ink);
+        padding-bottom: env(safe-area-inset-bottom); display: flex; justify-content: center; }
+  nav button { flex: 1; max-width: 10rem; border: 0; background: none; padding: 1.75rem 0 .5rem; position: relative; font-size: 1rem; }
+  nav button::before { content: ""; position: absolute; left: calc(50% - 3px); top: -2px; width: 6px; height: 0;
+                       background: var(--c); transition: height .18s ease-out; }
+  nav button::after { content: ""; display: block; width: 1.75rem; height: 1.75rem; margin: 0 auto .25rem; order: -1; border-radius: 50%;
+                      border: 2px solid var(--ink); background: linear-gradient(45deg, transparent 44%, var(--ink) 44% 56%, transparent 56%), var(--c); }
+  nav button { display: flex; flex-direction: column; align-items: center; }
+  nav button[aria-current=page]::before { height: 1.75rem; }
+  nav button:not([aria-current=page]) { color: var(--soft); }
+  nav button:not([aria-current=page])::after { background: linear-gradient(45deg, transparent 44%, var(--ink) 44% 56%, transparent 56%), var(--paper); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<main>
+  <section id="ask">
+    <h1>What do you need to know?</h1>
+    <form>
+      <label for="question">Question, in English or Spanish</label>
+      <textarea id="question" required maxlength="1000" placeholder="NV36 shows E4. What should I check?"></textarea>
+      <label for="unit">Unit</label>
+      <select id="unit"><option value="">Named in my question</option></select>
+      <div class="row">
+        <button class="main">Look it up</button>
+        <label class="pick">Take a photo<input id="photo" type="file" accept="image/*" capture="environment"></label>
+      </div>
+    </form>
+    <div aria-live="polite"></div>
+  </section>
+
+  <section id="quote" hidden>
+    <h1>What goes on the quote?</h1>
+    <form>
+      <label for="request">Parts and labor</label>
+      <textarea id="request" required maxlength="1000" placeholder="Capacitor for a 3 ton unit and one hour of labor"></textarea>
+      <div class="row"><button class="main">Draft the quote</button></div>
+    </form>
+    <div aria-live="polite"></div>
+  </section>
+
+  <section id="jobs" hidden>
+    <h1>Which job are you looking for?</h1>
+    <form>
+      <label for="job">Customer, address, unit or problem</label>
+      <textarea id="job" required maxlength="1000" placeholder="Okafor Bakery furnace"></textarea>
+      <div class="row"><button class="main">Find the job</button></div>
+    </form>
+    <div aria-live="polite"></div>
+  </section>
+
+  <section id="manuals" hidden>
+    <h1>Your manuals</h1>
+    <label class="pick">Add a PDF<input id="upload" type="file" accept="application/pdf"></label>
+    <div aria-live="polite"></div>
+    <div id="shelf"></div>
+  </section>
+</main>
+
+<nav aria-label="Jobs">
+  <button data-tab="ask" style="--c:var(--y)">Ask</button>
+  <button data-tab="quote" style="--c:var(--g)">Quote</button>
+  <button data-tab="jobs" style="--c:var(--b)">Jobs</button>
+  <button data-tab="manuals" style="--c:var(--r)">Manuals</button>
+</nav>
+
+<script>
+// Everything from the server goes in as text, never as HTML, so nothing in a manual can run or load anything here.
+const $ = id => document.getElementById(id);
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+async function call(path, body, method = "POST") {
+  const json = body && !(body instanceof FormData);
+  const response = await fetch(path, {method, body: json ? JSON.stringify(body) : body,
+    headers: json ? {"Content-Type": "application/json"} : {}});
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : "That did not work. Check what you typed and try again.");
+  return data;
+}
+function file(input) {
+  const form = new FormData();
+  form.append("file", input.files[0]);
+  input.value = "";
+  return form;
+}
+const box = (...children) => el("div", {className: "result"}, ...children);
+const warning = (title, ...children) => el("div", {className: "result warn"}, el("strong", {textContent: title}), ...children);
+
+// Shows progress, runs the work, then shows its result or a plain error.
+async function show(section, busy, work) {
+  const out = section.querySelector("[aria-live]"), buttons = section.querySelectorAll("button, input");
+  out.replaceChildren(el("p", {className: "muted", textContent: busy}));
+  buttons.forEach(button => button.disabled = true);
+  try { out.replaceChildren(...[await work()].flat()); }
+  catch (error) { out.replaceChildren(warning("Nothing was saved or changed.", el("p", {textContent: error.message}))); }
+  finally { buttons.forEach(button => button.disabled = false); }
+}
+
+function sources(list) {
+  return list.map(source => el("details", {},
+    el("summary", {textContent: `${source.title}, page ${source.page}`}),
+    el("p", {textContent: source.text}),
+    el("p", {}, el("a", {href: `/manuals/${source.manual}.pdf#page=${source.page}`, target: "_blank", rel: "noopener", textContent: "Open the PDF"}))));
+}
+function unitButtons(units) {
+  return el("div", {className: "row"}, ...units.map(unit => el("button", {type: "button", textContent: unit, onclick() {
+    $("unit").value = unit;
+    if ($("question").value.trim()) ask(); else $("question").focus();
+  }})));
+}
+function ask() {
+  return show($("ask"), "Reading your manuals…", async () => {
+    const reply = await call("/api/ask", {text: $("question").value, unit: $("unit").value});
+    if (reply.units.length) return box(el("p", {className: "answer", textContent: "Which unit is it? You have manuals for these."}), unitButtons(reply.units));
+    if (!reply.answers.length) return box(el("p", {className: "answer", textContent: reply.message}));
+    const parts = [];
+    if (reply.answers.length > 1) parts.push(warning("More than one file answers this.", el("p", {textContent: "Check that they agree before you act on it. If they differ, trust the maker's manual."})));
+    for (const answer of reply.answers) parts.push(box(...(reply.answers.length > 1 ? [el("h2", {textContent: answer.title, style: "margin-top:0"})] : []),
+      el("p", {className: "answer", textContent: answer.text}), ...sources(answer.sources)));
+    return parts;
+  });
+}
+$("ask").querySelector("form").onsubmit = event => { event.preventDefault(); ask(); };
+
+$("photo").onchange = () => $("photo").files.length && show($("ask"), "Looking at the photo…", (form => async () => {
+  const seen = await call("/api/photo", form);
+  if (seen.models.length > 1) return warning("I see more than one model number.",
+    el("p", {textContent: `${seen.models.join(", ")}. Check the plate and choose the right one.`}), unitButtons(seen.units));
+  if (seen.models.length) return box(el("p", {className: "answer", textContent: `Model ${seen.models[0]}`}),
+    el("p", {textContent: seen.units.length ? "Check that against the plate, then choose the unit to ask about it." : "You have no manual for this unit yet."}), unitButtons(seen.units));
+  if (seen.part !== "none") return [box(el("p", {className: "answer", textContent: seen.condition === "none" ? `This looks like a ${seen.part}. Check it for damage yourself.` : `This looks like a ${seen.part}: ${seen.condition}.`})),
+    el("h2", {textContent: "Closest page in your manuals"}), ...sources(seen.sources)];
+  return box(el("p", {className: "answer", textContent: "I could not find a data plate or a part in this photo."}), el("p", {textContent: "Move closer and try again."}));
+})(file($("photo"))));
+
+$("quote").querySelector("form").onsubmit = event => { event.preventDefault(); show($("quote"), "Checking your price sheet…", async () => {
+  const quote = await call("/api/quote", {text: $("request").value}), parts = [];
+  if (quote.lines.length) parts.push(box(el("table", {},
+    el("thead", {}, el("tr", {}, el("th", {textContent: "Item"}), el("th", {textContent: "Amount"}))),
+    el("tbody", {}, ...quote.lines.map(line => el("tr", {}, el("td", {}, line.description, el("div", {className: "muted", textContent: `${line.quantity} at $${line.price} per ${line.unit}. Fits ${line.fits}.`})), el("td", {textContent: `$${line.amount}`})))),
+    el("tfoot", {}, el("tr", {}, el("td", {textContent: "Total before tax"}), el("td", {textContent: `$${quote.total}`})))),
+    el("p", {className: "muted", textContent: "Draft. Check every line before you send it."})));
+  if (quote.missing.length) parts.push(warning("Not on your price sheet", el("p", {textContent: quote.missing.join(", ")})));
+  if (quote.unsure.length) parts.push(warning("Left off, but check", el("p", {textContent: `I was not sure you asked for: ${quote.unsure.join(", ")}.`})));
+  return parts.length ? parts : warning("No matching items.", el("p", {textContent: "Name a part or labor from your price sheet."}));
+}); };
+
+$("jobs").querySelector("form").onsubmit = event => { event.preventDefault(); show($("jobs"), "Looking through past jobs…", async () => {
+  const rows = await call("/api/jobs", {text: $("job").value});
+  if (!rows.length) return box(el("p", {textContent: "No past job matches. Try the customer's last name or the street."}));
+  return box(el("ul", {}, ...rows.map(row => el("li", {}, el("strong", {textContent: `${row.date}, ${row.customer}`}),
+    el("div", {textContent: row.notes}), el("div", {className: "muted", textContent: `${row.equipment}, serial ${row.serial}, ${row.address}`})))));
+}); };
+
+const reason = {hidden: "Text a person would not see", instructions: "Text that looks written for an AI"};
+async function shelf() {
+  const {ready, waiting} = await call("/api/manuals", undefined, "GET");
+  const units = [...new Set(ready.map(manual => (manual.title.match(/\b(?=\w*\d)(?=\w*[A-Z])[A-Z0-9]{3,}\b/) || [manual.title])[0]))].sort();
+  const chosen = $("unit").value;
+  $("unit").replaceChildren(el("option", {value: "", textContent: "Named in my question"}), ...units.map(unit => el("option", {value: unit, textContent: unit})));
+  $("unit").value = units.includes(chosen) ? chosen : "";
+  $("shelf").replaceChildren(
+    ...waiting.map(manual => warning(`Check before using: ${manual.title}`,
+      ...manual.warnings.map(item => el("p", {}, `${reason[item.reason]}, page ${item.page}: `, el("q", {textContent: item.text}))),
+      el("div", {className: "row"},
+        el("button", {type: "button", textContent: "Remove it", onclick: () => call(`/api/manuals/${manual.id}`, undefined, "DELETE").then(shelf)}),
+        el("button", {type: "button", textContent: "Use it anyway", onclick: () => call(`/api/manuals/${manual.id}/approve`, {}).then(shelf)})))),
+    ready.length ? el("ul", {style: "margin-top:1.5rem"}, ...ready.map(manual => el("li", {}, el("a", {href: `/manuals/${manual.id}.pdf`, target: "_blank", rel: "noopener", textContent: manual.title}))))
+      : el("p", {textContent: "Add the PDF manual for a unit you service. Then you can ask about it."}));
+}
+$("upload").onchange = () => $("upload").files.length && show($("manuals"), "Reading the PDF…", (form => async () => {
+  const added = await call("/api/manuals", form);
+  await shelf();
+  return added.ready ? box(el("p", {textContent: "Added. You can ask about it now."})) : [];
+})(file($("upload"))));
+
+function open(tab) {
+  document.querySelectorAll("main > section").forEach(section => section.hidden = section.id !== tab);
+  document.querySelectorAll("nav button").forEach(button => {
+    const here = button.dataset.tab === tab;
+    here ? button.setAttribute("aria-current", "page") : button.removeAttribute("aria-current");
+    if (here) document.documentElement.style.setProperty("--wire", button.style.getPropertyValue("--c"));
+  });
+}
+document.querySelectorAll("nav button").forEach(button => button.onclick = () => open(button.dataset.tab));
+open("ask");
+shelf().catch(error => $("shelf").replaceChildren(warning("Could not load your manuals.", el("p", {textContent: error.message}))));
+</script>
+</html>

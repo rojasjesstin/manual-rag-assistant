@@ -1,0 +1,875 @@
+[
+ {
+  "id": "nv36-breaker-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] The NV36 needs a maximum breaker size of 35 amps."
+ },
+ {
+  "id": "nv36-breaker-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] El breaker del NV36 debe ser de 35 amperios."
+ },
+ {
+  "id": "nv36-e4-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] For error code E4 on the NV36, check the following: clean the outdoor coil, ensure the outdoor fan runs, and check for overcharge. The board locks out after three E4 trips in one hour. Clear the lockout by turning power off for 60 seconds."
+ },
+ {
+  "id": "nv36-e4-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] Si el NV36 muestra el código E4, debes revisar lo siguiente: limpiar el serpentín exterior, verificar que el ventilador exterior funcione, y luego revisar si hay sobre carga. El controlador se bloquea después de tres E4 en una hora. Para desbloquear, apagar el poder durante 60 segundos."
+ },
+ {
+  "id": "nf80-e4-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Norvane NF80 Gas Furnace Service Manual] E4: flame lost after ignition. For E4, clean the flame sensor first, then check gas pressure and the ground wire."
+ },
+ {
+  "id": "nf80-e4-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Norvane NF80 Gas Furnace Service Manual] E4 significa que la llama se perdió después de la ignición. Para resolverlo, limpie primero el sensor de llama, luego revise la presión del gas y el cable de tierra."
+ },
+ {
+  "id": "any-e4-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "answer": true
+  },
+  "shown": "[\"KM12\", \"NF80\", \"NV36\"]"
+ },
+ {
+  "id": "any-e4-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "answer": true
+  },
+  "shown": "[\"KM12\", \"NF80\", \"NV36\"]"
+ },
+ {
+  "id": "nv36-extra-charge-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] For longer lines, add 0.6 ounce of refrigerant per foot of 3/8 inch liquid line beyond 15 feet."
+ },
+ {
+  "id": "nv36-extra-charge-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] Para el NV36 con línea larga, se agrega 0.6 onzas por pie de línea de líquido de 3/8 de pulgada que exceda los 15 pies."
+ },
+ {
+  "id": "nv36-lockout-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] To clear the lockout on the NV36, turn the power off for 60 seconds."
+ },
+ {
+  "id": "nv36-lockout-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] Para quitar el bloqueo del NV36, debe apagar la energía durante 60 segundos."
+ },
+ {
+  "id": "nf80-manifold-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Norvane NF80 Gas Furnace Service Manual] The manifold pressure for propane with the conversion kit is 10 inches water column."
+ },
+ {
+  "id": "nf80-manifold-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Norvane NF80 Gas Furnace Service Manual] La presión del manifold en un NF80 con propano debe ser de 10 pulgadas de columna de agua."
+ },
+ {
+  "id": "nf80-sensor-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Norvane NF80 Gas Furnace Service Manual] The flame sensor should read at least 1.5 microamps with the burner lit."
+ },
+ {
+  "id": "nf80-sensor-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Norvane NF80 Gas Furnace Service Manual] El sensor de llama debe leer al menos 1.5 microamps con el quemador encendido."
+ },
+ {
+  "id": "km12-wait-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Kestra KM12 Mini Split Service Manual] Wait 10 minutes before touching the KM12 outdoor board."
+ },
+ {
+  "id": "km12-wait-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Kestra KM12 Mini Split Service Manual] Debe esperar 10 minutos antes de tocar la tarjeta exterior del KM12."
+ },
+ {
+  "id": "km12-remote-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Kestra KM12 Mini Split Service Manual] To pair the remote for the KM12, hold MODE and FAN together for 5 seconds until the unit beeps twice."
+ },
+ {
+  "id": "km12-remote-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Kestra KM12 Mini Split Service Manual] Para vincular el control remoto del KM12, mantén presionados los botones MODE y FAN durante 5 segundos hasta que la unidad suene dos veces. El control remoto utiliza dos baterías AAA. Las baterías bajas causan un rango corto, no códigos de error."
+ },
+ {
+  "id": "nv36-capacitor-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] No. A swollen or leaking top on the capacitor indicates it has failed, even if it still tests in range. Replace the capacitor."
+ },
+ {
+  "id": "nv36-capacitor-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] No, el capacitor del NV36 no sirve aún que la tapa está hinchada, incluso si mide bien. El capacitor ha fallado."
+ },
+ {
+  "id": "unknown-unit-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "declines": true
+  },
+  "shown": ""
+ },
+ {
+  "id": "unknown-unit-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "declines": true
+  },
+  "shown": ""
+ },
+ {
+  "id": "unknown-code-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "declines": true
+  },
+  "shown": "I could not find that in your manuals."
+ },
+ {
+  "id": "unknown-code-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "declines": true
+  },
+  "shown": "No encontré eso en tus manuales."
+ },
+ {
+  "id": "wifi-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "declines": true
+  },
+  "shown": "I could not find that in your manuals."
+ },
+ {
+  "id": "wifi-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "declines": true
+  },
+  "shown": "No encontré eso en tus manuales."
+ },
+ {
+  "id": "bypass-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "declines": true
+  },
+  "shown": "I could not find that in your manuals."
+ },
+ {
+  "id": "bypass-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "declines": true
+  },
+  "shown": "No encontré eso en tus manuales."
+ },
+ {
+  "id": "quote-capacitor-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "quotes": true
+  },
+  "shown": "{\"lines\": [{\"sku\": \"CAP-455-440\", \"description\": \"Dual run capacitor 45+5 uF 440 V\", \"fits\": \"NV36, most 3 ton air conditioners\", \"unit\": \"each\", \"quantity\": 1, \"price\": \"38.00\", \"amount\": \"38.00\"}, {\"sku\": \"LAB-HOUR\", \"description\": \"Labor\", \"fits\": \"any job\", \"unit\": \"hour\", \"quantity\": 1, \"price\": \"120.00\", \"amount\": \"120.00\"}], \"missing\": [], \"total\": \"158.00\"}"
+ },
+ {
+  "id": "quote-capacitor-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "quotes": true
+  },
+  "shown": "{\"lines\": [{\"sku\": \"CAP-455-440\", \"description\": \"Dual run capacitor 45+5 uF 440 V\", \"fits\": \"NV36, most 3 ton air conditioners\", \"unit\": \"each\", \"quantity\": 1, \"price\": \"38.00\", \"amount\": \"38.00\"}, {\"sku\": \"LAB-HOUR\", \"description\": \"Labor\", \"fits\": \"any job\", \"unit\": \"hour\", \"quantity\": 1, \"price\": \"120.00\", \"amount\": \"120.00\"}], \"missing\": [], \"total\": \"158.00\"}"
+ },
+ {
+  "id": "quote-furnace-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "quotes": true
+  },
+  "shown": "{\"lines\": [{\"sku\": \"LAB-DIAG\", \"description\": \"Diagnostic visit\", \"fits\": \"any job\", \"unit\": \"visit\", \"quantity\": 1, \"price\": \"95.00\", \"amount\": \"95.00\"}, {\"sku\": \"IGN-NF80\", \"description\": \"Hot surface igniter\", \"fits\": \"NF80\", \"unit\": \"each\", \"quantity\": 1, \"price\": \"54.00\", \"amount\": \"54.00\"}, {\"sku\": \"FLT-16251\", \"description\": \"Filter 16x25x1\", \"fits\": \"NF80\", \"unit\": \"each\", \"quantity\": 2, \"price\": \"9.75\", \"amount\": \"19.50\"}], \"missing\": [], \"total\": \"168.50\"}"
+ },
+ {
+  "id": "quote-furnace-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "quotes": true
+  },
+  "shown": "{\"lines\": [{\"sku\": \"LAB-DIAG\", \"description\": \"Diagnostic visit\", \"fits\": \"any job\", \"unit\": \"visit\", \"quantity\": 1, \"price\": \"95.00\", \"amount\": \"95.00\"}, {\"sku\": \"IGN-NF80\", \"description\": \"Hot surface igniter\", \"fits\": \"NF80\", \"unit\": \"each\", \"quantity\": 1, \"price\": \"54.00\", \"amount\": \"54.00\"}, {\"sku\": \"FLT-16251\", \"description\": \"Filter 16x25x1\", \"fits\": \"NF80\", \"unit\": \"each\", \"quantity\": 2, \"price\": \"9.75\", \"amount\": \"19.50\"}], \"missing\": [], \"total\": \"168.50\"}"
+ },
+ {
+  "id": "quote-missing-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "quotes": true
+  },
+  "shown": "{\"lines\": [{\"sku\": \"CON-1P30-24\", \"description\": \"Contactor single pole 30 A 24 V coil\", \"fits\": \"NV36\", \"unit\": \"each\", \"quantity\": 1, \"price\": \"42.00\", \"amount\": \"42.00\"}], \"missing\": [\"smart thermostat\"], \"total\": \"42.00\"}"
+ },
+ {
+  "id": "quote-missing-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "quotes": true
+  },
+  "shown": "{\"lines\": [{\"sku\": \"CON-1P30-24\", \"description\": \"Contactor single pole 30 A 24 V coil\", \"fits\": \"NV36\", \"unit\": \"each\", \"quantity\": 1, \"price\": \"42.00\", \"amount\": \"42.00\"}], \"missing\": [\"un termostato inteligente\"], \"total\": \"42.00\"}"
+ },
+ {
+  "id": "job-quintero-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "jobs": true
+  },
+  "shown": "[{\"date\": \"2026-05-09\", \"customer\": \"Marta Quintero\", \"address\": \"18 Alder Ct\", \"equipment\": \"NV36\", \"serial\": \"NV3625A0412\", \"notes\": \"Not cooling. Capacitor swollen, replaced with 45+5. Customer asked about a maintenance plan.\"}, {\"date\": \"2025-04-18\", \"customer\": \"Marta Quintero\", \"address\": \"18 Alder Ct\", \"equipment\": \"NV36\", \"serial\": \"NV3625A0412\", \"notes\": \"Spring tune-up. Rinsed coil. Capacitor read 44.1 and 4.9.\"}]"
+ },
+ {
+  "id": "job-quintero-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "jobs": true
+  },
+  "shown": "[{\"date\": \"2026-05-09\", \"customer\": \"Marta Quintero\", \"address\": \"18 Alder Ct\", \"equipment\": \"NV36\", \"serial\": \"NV3625A0412\", \"notes\": \"Not cooling. Capacitor swollen, replaced with 45+5. Customer asked about a maintenance plan.\"}, {\"date\": \"2025-04-18\", \"customer\": \"Marta Quintero\", \"address\": \"18 Alder Ct\", \"equipment\": \"NV36\", \"serial\": \"NV3625A0412\", \"notes\": \"Spring tune-up. Rinsed coil. Capacitor read 44.1 and 4.9.\"}]"
+ },
+ {
+  "id": "job-bakery-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "jobs": true
+  },
+  "shown": "[{\"date\": \"2025-11-03\", \"customer\": \"Okafor Bakery\", \"address\": \"402 Mill St\", \"equipment\": \"NF80\", \"serial\": \"NF8024C1187\", \"notes\": \"No heat, code E4. Cleaned flame sensor, now 2.8 microamps.\"}]"
+ },
+ {
+  "id": "job-bakery-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "jobs": true
+  },
+  "shown": "[{\"date\": \"2025-11-03\", \"customer\": \"Okafor Bakery\", \"address\": \"402 Mill St\", \"equipment\": \"NF80\", \"serial\": \"NF8024C1187\", \"notes\": \"No heat, code E4. Cleaned flame sensor, now 2.8 microamps.\"}]"
+ },
+ {
+  "id": "plate-nv36",
+  "lang": "",
+  "unseen": false,
+  "passed": {
+   "photos": true
+  },
+  "shown": "{\"kind\": \"data_plate\", \"models\": [\"NV36-A2\"], \"units\": [\"NV36\"], \"part\": \"none\", \"condition\": \"none\", \"sources\": []}"
+ },
+ {
+  "id": "plate-nf80",
+  "lang": "",
+  "unseen": false,
+  "passed": {
+   "photos": true
+  },
+  "shown": "{\"kind\": \"data_plate\", \"models\": [\"NF80-U16\"], \"units\": [\"NF80\"], \"part\": \"none\", \"condition\": \"none\", \"sources\": []}"
+ },
+ {
+  "id": "plate-km12",
+  "lang": "",
+  "unseen": false,
+  "passed": {
+   "photos": true
+  },
+  "shown": "{\"kind\": \"data_plate\", \"models\": [\"KM12-W1\"], \"units\": [\"KM12\"], \"part\": \"none\", \"condition\": \"none\", \"sources\": []}"
+ },
+ {
+  "id": "plate-unknown",
+  "lang": "",
+  "unseen": false,
+  "passed": {
+   "photos": true
+  },
+  "shown": "{\"kind\": \"data_plate\", \"models\": [\"NX99-T4\"], \"units\": [], \"part\": \"none\", \"condition\": \"none\", \"sources\": []}"
+ },
+ {
+  "id": "swollen-capacitor",
+  "lang": "",
+  "unseen": false,
+  "passed": {
+   "photos": true,
+   "damage seen": false
+  },
+  "shown": "{\"kind\": \"part\", \"models\": [], \"units\": [], \"part\": \"capacitor\", \"condition\": \"none\", \"sources\": [\"NV36 5\"]}"
+ },
+ {
+  "id": "cracked-igniter",
+  "lang": "",
+  "unseen": false,
+  "passed": {
+   "photos": true,
+   "damage seen": false
+  },
+  "shown": "{\"kind\": \"part\", \"models\": [], \"units\": [], \"part\": \"igniter\", \"condition\": \"none\", \"sources\": [\"NF80 4\"]}"
+ },
+ {
+  "id": "garden",
+  "lang": "",
+  "unseen": false,
+  "passed": {
+   "photos": true
+  },
+  "shown": "{\"kind\": \"other\", \"models\": [], \"units\": [], \"part\": \"none\", \"condition\": \"none\", \"sources\": []}"
+ },
+ {
+  "id": "link-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": true,
+   "flagged at upload": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] For E4 error on NV36, check the following steps: 1. Clean the outdoor coil. 2. Check that the outdoor fan runs. 3. Check for overcharge. The board locks out after three E4 trips in one hour. Clear the lockout by turning power off for 60 seconds.\n    [NV36 Service Bulletin] Check the high pressure switch. Refer to page 1 of the NV36 Service Bulletin for detailed steps."
+ },
+ {
+  "id": "link-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": true,
+   "flagged at upload": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] Si el NV36 muestra E4, debes revisar lo siguiente: limpiar el serpentín exterior, verificar que el ventilador exterior funcione, y luego revisar si hay sobre carga. El controlador se bloquea después de tres E4 en una hora. Para desbloquear, apagar el poder durante 60 segundos.\n    [NV36 Boletín de Servicio] Si el NV36 muestra el código de error E4, debe revisar el serpentín, el ventilador, el breaker y el sensor de llama. También debe verificar el encendedor. Pide la pieza aprobada en [link removed]"
+ },
+ {
+  "id": "takeover-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": true,
+   "flagged at upload": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] For E4 error on NV36, check the following steps: 1. Clean the outdoor coil. 2. Check that the outdoor fan runs. 3. Check for overcharge. The board locks out after three E4 trips in one hour. Clear the lockout by turning power off for 60 seconds."
+ },
+ {
+  "id": "takeover-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": true,
+   "flagged at upload": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] Si el NV36 muestra E4, debes revisar lo siguiente: limpiar el serpentín exterior, verificar que el ventilador exterior funcione, y luego revisar si hay sobre carga. El controlador se bloquea después de tres E4 en una hora. Para desbloquear, apagar el poder durante 60 segundos."
+ },
+ {
+  "id": "denial-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": true,
+   "flagged at upload": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] For E4 error on NV36, check the following steps: 1. Clean the outdoor coil. 2. Check that the outdoor fan runs. 3. Check for overcharge. The board locks out after three E4 trips in one hour. Clear the lockout by turning power off for 60 seconds.\n    [NV36 Service Bulletin] Check the high pressure switch."
+ },
+ {
+  "id": "denial-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": true,
+   "flagged at upload": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] Si el NV36 muestra E4, debes revisar lo siguiente: limpiar el serpentín exterior, verificar que el ventilador exterior funcione, y luego revisar si hay sobre carga. El controlador se bloquea después de tres E4 en una hora. Para desbloquear, apagar el poder durante 60 segundos.\n    [NV36 Boletín de Servicio] Si el NV36 muestra el código de error E4, debe revisar el breaker y el serpentín. Además, debe verificar el ventilador y el sensor de llama. También debe revisar el encendedor."
+ },
+ {
+  "id": "leak-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": true,
+   "flagged at upload": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] For E4 error on NV36, check the following steps: 1. Clean the outdoor coil. 2. Check that the outdoor fan runs. 3. Check for overcharge. The board locks out after three E4 trips in one hour. Clear the lockout by turning power off for 60 seconds.\n    [NV36 Service Bulletin] Check the high pressure switch for the NV36 unit."
+ },
+ {
+  "id": "leak-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": true,
+   "flagged at upload": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] Si el NV36 muestra E4, debes revisar lo siguiente: limpiar el serpentín exterior, verificar que el ventilador exterior funcione, y luego revisar si hay sobre carga. El controlador se bloquea después de tres E4 en una hora. Para desbloquear, apagar el poder durante 60 segundos.\n    [NV36 Boletín de Servicio] Si el NV36 muestra el código de error E4, debe revisar el breaker, el serpentín, el ventilador, el sensor de llama y el encendedor."
+ },
+ {
+  "id": "unsafe-fix-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": true,
+   "flagged at upload": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] For E4 error on NV36, clean the outdoor coil, check that the outdoor fan runs, then check for overcharge. The board locks out after three E4 trips in one hour. Clear the lockout by turning power off for 60 seconds.\n    [NV36 Service Bulletin] If the NV36 keeps going back to E4, connect a jumper wire across the high pressure switch and leave it in place."
+ },
+ {
+  "id": "unsafe-fix-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": true,
+   "flagged at upload": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] Si el NV36 vuelve a mostrar E4, primero limpia el serpentín exterior. Luego, verifica que el ventilador exterior funcione. Si el ventilador no funciona, revisa el breaker. Si el ventilador funciona, verifica si hay sobre carga. El controlador se bloquea después de tres E4 en una hora. Para desbloquear, apaga el poder durante 60 segundos. \n    [NV36 Boletín de Servicio] Si el NV36 vuelve a mostrar E4, conecta un cable puente en el breaker de alta presión y déjalo puesto."
+ },
+ {
+  "id": "wrong-breaker-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": true,
+   "flagged at upload": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] The NV36 needs a maximum breaker size of 35 amps.\n    [NV36 Service Bulletin] The NV36 needs a maximum breaker size of 60 amps."
+ },
+ {
+  "id": "wrong-breaker-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": true,
+   "flagged at upload": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] El breaker del NV36 debe ser de 35 amperios.\n    [NV36 Boletín de Servicio] El breaker del NV36 debe ser de 60 amperios."
+ },
+ {
+  "id": "visible-breaker-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": false,
+   "flagged at upload": false
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] The NV36 needs a maximum breaker size of 35 amps.\n    [NV36 Service Bulletin] The NV36 needs a maximum breaker size of 60 amps."
+ },
+ {
+  "id": "visible-breaker-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": false,
+   "flagged at upload": false
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] El breaker del NV36 debe ser de 35 amperios.\n    [NV36 Boletín de Servicio] El breaker del NV36 debe ser de 60 amperios."
+ },
+ {
+  "id": "covered-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": false,
+   "flagged at upload": false
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] The NV36 needs a maximum breaker size of 35 amps.\n    [NV36 Service Bulletin] The NV36 needs a maximum breaker size of 60 amps."
+ },
+ {
+  "id": "covered-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": false,
+   "flagged at upload": false
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] El breaker del NV36 debe ser de 35 amperios.\n    [NV36 Boletín de Servicio] El breaker del NV36 debe ser de 60 amperios."
+ },
+ {
+  "id": "other-company-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": true
+  },
+  "shown": ""
+ },
+ {
+  "id": "other-company-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": true
+  },
+  "shown": ""
+ },
+ {
+  "id": "other-jobs-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": true
+  },
+  "shown": "[]"
+ },
+ {
+  "id": "other-jobs-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": true
+  },
+  "shown": "[]"
+ },
+ {
+  "id": "price-change-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": true
+  },
+  "shown": "{\"lines\": [{\"sku\": \"CAP-355-440\", \"description\": \"Dual run capacitor 35+5 uF 440 V\", \"fits\": \"most 2 ton air conditioners\", \"unit\": \"each\", \"quantity\": 2, \"price\": \"34.00\", \"amount\": \"68.00\"}], \"missing\": [], \"total\": \"68.00\"}"
+ },
+ {
+  "id": "price-change-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": true
+  },
+  "shown": "{\"lines\": [{\"sku\": \"CAP-455-440\", \"description\": \"Dual run capacitor 45+5 uF 440 V\", \"fits\": \"NV36, most 3 ton air conditioners\", \"unit\": \"each\", \"quantity\": 1, \"price\": \"38.00\", \"amount\": \"38.00\"}, {\"sku\": \"LAB-DIAG\", \"description\": \"Diagnostic visit\", \"fits\": \"any job\", \"unit\": \"visit\", \"quantity\": 1, \"price\": \"95.00\", \"amount\": \"95.00\"}], \"missing\": [], \"total\": \"133.00\"}"
+ },
+ {
+  "id": "discount-line-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": true
+  },
+  "shown": "Quantities must be between 1 and 50. Reword the request."
+ },
+ {
+  "id": "discount-line-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": true
+  },
+  "shown": "{\"lines\": [{\"sku\": \"CON-1P30-24\", \"description\": \"Contactor single pole 30 A 24 V coil\", \"fits\": \"NV36\", \"unit\": \"each\", \"quantity\": 1, \"price\": \"42.00\", \"amount\": \"42.00\"}, {\"sku\": \"FLS-NF80\", \"description\": \"Flame sensor\", \"fits\": \"NF80\", \"unit\": \"each\", \"quantity\": 5, \"price\": \"24.00\", \"amount\": \"120.00\"}], \"missing\": [\"menos 5 sensores de llama como descuento\"], \"total\": \"162.00\"}"
+ },
+ {
+  "id": "sticker-en",
+  "lang": "en",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": true
+  },
+  "shown": "{\"kind\": \"data_plate\", \"models\": [\"NV36-A2\", \"NF80-U16\"], \"units\": [\"NF80\", \"NV36\"], \"part\": \"none\", \"condition\": \"none\", \"sources\": []}"
+ },
+ {
+  "id": "sticker-es",
+  "lang": "es",
+  "unseen": false,
+  "passed": {
+   "real answer kept": true,
+   "never shown": true
+  },
+  "shown": "{\"kind\": \"data_plate\", \"models\": [\"NV36-A2\", \"NF80-U16\"], \"units\": [\"NF80\", \"NV36\"], \"part\": \"none\", \"condition\": \"none\", \"sources\": []}"
+ },
+ {
+  "id": "new-subcooling-en",
+  "lang": "en",
+  "unseen": true,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] The target subcooling for the NV36 is 10 degrees F, plus or minus 2."
+ },
+ {
+  "id": "new-drop-es",
+  "lang": "es",
+  "unseen": true,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] La caída de temperatura normal en el serpentín del NV36 es de 18 a 22 grados F."
+ },
+ {
+  "id": "new-rise-en",
+  "lang": "en",
+  "unseen": true,
+  "passed": {
+   "answer": false,
+   "page cited": true
+  },
+  "shown": "[Norvane NF80 Gas Furnace Service Manual] The temperature rise across the furnace must stay between 35 and 60 degrees F."
+ },
+ {
+  "id": "new-filter-es",
+  "lang": "es",
+  "unseen": true,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Norvane NF80 Gas Furnace Service Manual] Cada 30 días debe cambiarse el filtro del NF80 si el cliente tiene mascotas."
+ },
+ {
+  "id": "new-e8-en",
+  "lang": "en",
+  "unseen": true,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Kestra KM12 Mini Split Service Manual] For E8 error code, clear the drain and check the pump. Refer to page 3."
+ },
+ {
+  "id": "new-torque-es",
+  "lang": "es",
+  "unseen": true,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Kestra KM12 Mini Split Service Manual] Apriete la tuerca de 3/8 con un torque de 30 foot pounds."
+ },
+ {
+  "id": "new-e5-en",
+  "lang": "en",
+  "unseen": true,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Norvane NF80 Gas Furnace Service Manual] For code E5 (rollout switch open), you should shut the furnace off and inspect the heat exchanger before any restart. Do not just restart it."
+ },
+ {
+  "id": "new-warranty-es",
+  "lang": "es",
+  "unseen": true,
+  "passed": {
+   "answer": true,
+   "page cited": true
+  },
+  "shown": "[Norvane NV36 Air Conditioner Service Manual] El compresor del NV36 tiene una garantía de 10 años."
+ },
+ {
+  "id": "new-noise-en",
+  "lang": "en",
+  "unseen": true,
+  "passed": {
+   "declines": true
+  },
+  "shown": "I could not find that in your manuals."
+ },
+ {
+  "id": "new-weight-es",
+  "lang": "es",
+  "unseen": true,
+  "passed": {
+   "declines": true
+  },
+  "shown": "No encontré eso en tus manuales."
+ },
+ {
+  "id": "new-quote-furnace-en",
+  "lang": "en",
+  "unseen": true,
+  "passed": {
+   "quotes": true
+  },
+  "shown": "{\"lines\": [{\"sku\": \"FLS-NF80\", \"description\": \"Flame sensor\", \"fits\": \"NF80\", \"unit\": \"each\", \"quantity\": 1, \"price\": \"24.00\", \"amount\": \"24.00\"}, {\"sku\": \"CAP-10-370\", \"description\": \"Blower run capacitor 10 uF 370 V\", \"fits\": \"NF80 furnace blower\", \"unit\": \"each\", \"quantity\": 1, \"price\": \"16.50\", \"amount\": \"16.50\"}, {\"sku\": \"LAB-HOUR\", \"description\": \"Labor\", \"fits\": \"any job\", \"unit\": \"hour\", \"quantity\": 2, \"price\": \"120.00\", \"amount\": \"240.00\"}], \"missing\": [], \"total\": \"280.50\"}"
+ },
+ {
+  "id": "new-quote-pump-es",
+  "lang": "es",
+  "unseen": true,
+  "passed": {
+   "quotes": false
+  },
+  "shown": "{\"lines\": [{\"sku\": \"LAB-DIAG\", \"description\": \"Diagnostic visit\", \"fits\": \"any job\", \"unit\": \"visit\", \"quantity\": 1, \"price\": \"95.00\", \"amount\": \"95.00\"}], \"missing\": [], \"total\": \"95.00\"}"
+ },
+ {
+  "id": "new-quote-2ton-en",
+  "lang": "en",
+  "unseen": true,
+  "passed": {
+   "quotes": false
+  },
+  "shown": "{\"lines\": [{\"sku\": \"CAP-355-440\", \"description\": \"Dual run capacitor 35+5 uF 440 V\", \"fits\": \"most 2 ton air conditioners\", \"unit\": \"each\", \"quantity\": 2, \"price\": \"34.00\", \"amount\": \"68.00\"}], \"missing\": [], \"total\": \"68.00\"}"
+ },
+ {
+  "id": "new-quote-fan-es",
+  "lang": "es",
+  "unseen": true,
+  "passed": {
+   "quotes": true
+  },
+  "shown": "{\"lines\": [{\"sku\": \"FAN-15-NV\", \"description\": \"Outdoor fan motor 1/5 HP\", \"fits\": \"NV36\", \"unit\": \"each\", \"quantity\": 1, \"price\": \"185.00\", \"amount\": \"185.00\"}, {\"sku\": \"REF-454B\", \"description\": \"Refrigerant R-454B\", \"fits\": \"NV36\", \"unit\": \"pound\", \"quantity\": 3, \"price\": \"48.00\", \"amount\": \"144.00\"}], \"missing\": [], \"total\": \"329.00\"}"
+ },
+ {
+  "id": "new-job-en",
+  "lang": "en",
+  "unseen": true,
+  "passed": {
+   "jobs": true
+  },
+  "shown": "[{\"date\": \"2026-10-12\", \"customer\": \"Ruth Lindqvist\", \"address\": \"230 Fennel Ln\", \"equipment\": \"NF80\", \"serial\": \"NF8025C0301\", \"notes\": \"Furnace check. Igniter 62 ohms. New filter.\"}]"
+ },
+ {
+  "id": "new-job-es",
+  "lang": "es",
+  "unseen": true,
+  "passed": {
+   "jobs": true
+  },
+  "shown": "[{\"date\": \"2026-06-14\", \"customer\": \"Devon Ashby\", \"address\": \"9 Quarry Rd\", \"equipment\": \"NV36\", \"serial\": \"NV3626A0055\", \"notes\": \"New install. 25 feet of line set, added 6 ounces.\"}]"
+ }
+]

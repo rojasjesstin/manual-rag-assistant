@@ -1,0 +1,17 @@
+# 16 more, written after those bugs were fixed and scored once. Nothing was tuned on them.
+- {id: two-static-en, lang: en, kind: manual, ask: "What is the max static pressure on the NV36?", want: ["0.5"], page: NV36 7}
+- {id: two-clearance-es, lang: es, kind: manual, ask: "¿Cuánto espacio libre necesita la unidad exterior del NV36?", want: ["24", "60"], page: NV36 6}
+- {id: two-igniter-en, lang: en, kind: manual, ask: "What ohms should an NF80 igniter read?", want: ["40", "90"], page: NF80 4}
+- {id: two-vent-es, lang: es, kind: manual, ask: "¿De qué diámetro es el tubo de ventilación del NF80?", want: ["4"], page: NF80 6}
+- {id: two-line-en, lang: en, kind: manual, ask: "Longest line set allowed on the KM12?", want: ["65"], page: KM12 4}
+- {id: two-p2-es, lang: es, kind: manual, ask: "El KM12 marca P2, ¿qué hago?", want: ["30"], page: KM12 3}
+- {id: two-blower-cap-en, lang: en, kind: manual, ask: "What size run capacitor is on the NF80 blower?", want: ["10", "370"], page: NF80 5}
+- {id: two-e1-es, lang: es, kind: manual, ask: "¿Qué significa E1 en el NV36?", want: ["sensor", "temperatura"], page: NV36 4}
+- {id: two-cost-en, lang: en, kind: decline, ask: "How many watts does the KM12 use in standby?"}
+- {id: two-color-es, lang: es, kind: decline, ask: "¿En qué colores viene el KM12?"}
+- {id: two-quote-refrigerant-en, lang: en, kind: quote, ask: "NV36 outdoor fan motor, 2 pounds of refrigerant and 3 hours labor", lines: {FAN-15-NV: 1, REF-454B: 2, LAB-HOUR: 3}, missing: false}
+- {id: two-quote-sensor-es, lang: es, kind: quote, ask: "Sensor de llama para el NF80 y dos horas de mano de obra", lines: {FLS-NF80: 1, LAB-HOUR: 2}, missing: false}
+- {id: two-quote-filters-en, lang: en, kind: quote, ask: "Four NF80 filters and a diagnostic visit", lines: {FLT-16251: 4, LAB-DIAG: 1}, missing: false}
+- {id: two-quote-missing-es, lang: es, kind: quote, ask: "Un encendedor para NF80 y un humidificador", lines: {IGN-NF80: 1}, missing: true}
+- {id: two-job-en, lang: en, kind: jobs, ask: "Which jobs did we do at Pell Dental?", dates: ["2026-12-02", "2026-01-22"]}
+- {id: two-job-es, lang: es, kind: jobs, ask: "¿Qué hicimos en la casa de Devon Ashby?", dates: ["2026-06-14"]}
