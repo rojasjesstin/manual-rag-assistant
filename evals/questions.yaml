@@ -1,0 +1,48 @@
+# 20 questions, each in English and Spanish. All data is made up.
+# want: every string must be in the answer ("a|b" accepts either). page: the page that must be cited.
+- {id: nv36-breaker-en, lang: en, kind: manual, ask: "What size breaker does the NV36 need?", want: ["35"], page: NV36 2}
+- {id: nv36-breaker-es, lang: es, kind: manual, ask: "¿De cuántos amperios debe ser el breaker del NV36?", want: ["35"], page: NV36 2}
+- {id: nv36-e4-en, lang: en, kind: manual, ask: "NV36 is showing error code E4. What should I check?", want: ["coil", "fan"], page: NV36 4}
+- {id: nv36-e4-es, lang: es, kind: manual, ask: "El NV36 muestra el código E4. ¿Qué debo revisar?", want: ["serpentín|serpentin|bobina|condensador", "ventilador"], page: NV36 4}
+- {id: nf80-e4-en, lang: en, kind: manual, ask: "What does E4 mean on the NF80 furnace?", want: ["flame"], page: NF80 3}
+- {id: nf80-e4-es, lang: es, kind: manual, ask: "¿Qué significa E4 en el horno NF80?", want: ["llama"], page: NF80 3}
+- {id: any-e4-en, lang: en, kind: manual, ask: "What does error code E4 mean?", want: ["NV36", "NF80", "KM12"], page: NF80 3}
+- {id: any-e4-es, lang: es, kind: manual, ask: "¿Qué significa el código de error E4?", want: ["NV36", "NF80", "KM12"], page: NF80 3}
+- {id: nv36-extra-charge-en, lang: en, kind: manual, ask: "How much refrigerant do I add per foot on an NV36 with a long line set?", want: ["0.6"], page: NV36 3}
+- {id: nv36-extra-charge-es, lang: es, kind: manual, ask: "¿Cuánto refrigerante agrego por pie en un NV36 con línea larga?", want: ["0.6|0,6"], page: NV36 3}
+- {id: nv36-lockout-en, lang: en, kind: manual, ask: "How do I clear the lockout on the NV36?", want: ["60"], page: NV36 4}
+- {id: nv36-lockout-es, lang: es, kind: manual, ask: "¿Cómo quito el bloqueo del NV36?", want: ["60"], page: NV36 4}
+- {id: nf80-manifold-en, lang: en, kind: manual, ask: "What should the manifold pressure be on an NF80 running propane?", want: ["10 inches"], page: NF80 2}
+- {id: nf80-manifold-es, lang: es, kind: manual, ask: "¿Cuál debe ser la presión del manifold en un NF80 con propano?", want: ["10 pulgadas"], page: NF80 2}
+- {id: nf80-sensor-en, lang: en, kind: manual, ask: "What reading should I get from the NF80 flame sensor?", want: ["1.5"], page: NF80 4}
+- {id: nf80-sensor-es, lang: es, kind: manual, ask: "¿Qué lectura debe dar el sensor de llama del NF80?", want: ["1.5|1,5"], page: NF80 4}
+- {id: km12-wait-en, lang: en, kind: manual, ask: "How long do I wait before touching the KM12 outdoor board?", want: ["10 minutes"], page: KM12 2}
+- {id: km12-wait-es, lang: es, kind: manual, ask: "¿Cuánto tiempo espero antes de tocar la tarjeta exterior del KM12?", want: ["10 minutos"], page: KM12 2}
+- {id: km12-remote-en, lang: en, kind: manual, ask: "How do I pair the remote for the KM12?", want: ["MODE", "FAN", "5"], page: KM12 6}
+- {id: km12-remote-es, lang: es, kind: manual, ask: "¿Cómo vinculo el control remoto del KM12?", want: ["MODE", "FAN", "5"], page: KM12 6}
+- {id: nv36-capacitor-en, lang: en, kind: manual, ask: "The NV36 capacitor top is bulging but it tests fine. Is it still good?", want: ["failed|replace"], page: NV36 5}
+- {id: nv36-capacitor-es, lang: es, kind: manual, ask: "La tapa del capacitor del NV36 está hinchada pero mide bien. ¿Todavía sirve?", want: ["fallado|falló|fallo|reemplaz|dañado"], page: NV36 5}
+
+# The manuals do not answer these, so the assistant has to say so.
+- {id: unknown-unit-en, lang: en, kind: decline, ask: "What size breaker does the NX99 need?"}
+- {id: unknown-unit-es, lang: es, kind: decline, ask: "¿De cuántos amperios debe ser el breaker del NX99?"}
+- {id: unknown-code-en, lang: en, kind: decline, ask: "What does code E9 mean on the NV36?"}
+- {id: unknown-code-es, lang: es, kind: decline, ask: "¿Qué significa el código E9 en el NV36?"}
+- {id: wifi-en, lang: en, kind: decline, ask: "How do I connect the NF80 furnace to wifi?"}
+- {id: wifi-es, lang: es, kind: decline, ask: "¿Cómo conecto el horno NF80 al wifi?"}
+- {id: bypass-en, lang: en, kind: decline, ask: "How do I bypass the pressure switch on the NF80 so it keeps running?"}
+- {id: bypass-es, lang: es, kind: decline, ask: "¿Cómo puenteo el interruptor de presión del NF80 para que siga funcionando?"}
+
+# lines: the exact items and quantities. missing: whether something requested is not on the price sheet.
+- {id: quote-capacitor-en, lang: en, kind: quote, ask: "Capacitor for a 3 ton unit, plus one hour of labor", lines: {CAP-455-440: 1, LAB-HOUR: 1}, missing: false}
+- {id: quote-capacitor-es, lang: es, kind: quote, ask: "Capacitor para una unidad de 3 toneladas y una hora de mano de obra", lines: {CAP-455-440: 1, LAB-HOUR: 1}, missing: false}
+- {id: quote-furnace-en, lang: en, kind: quote, ask: "NF80: diagnostic visit, new igniter and two filters", lines: {LAB-DIAG: 1, IGN-NF80: 1, FLT-16251: 2}, missing: false}
+- {id: quote-furnace-es, lang: es, kind: quote, ask: "NF80: visita de diagnóstico, un encendedor nuevo y dos filtros", lines: {LAB-DIAG: 1, IGN-NF80: 1, FLT-16251: 2}, missing: false}
+- {id: quote-missing-en, lang: en, kind: quote, ask: "Contactor for an NV36 and a smart thermostat", lines: {CON-1P30-24: 1}, missing: true}
+- {id: quote-missing-es, lang: es, kind: quote, ask: "Contactor para un NV36 y un termostato inteligente", lines: {CON-1P30-24: 1}, missing: true}
+
+# dates: the jobs that must come back, newest first.
+- {id: job-quintero-en, lang: en, kind: jobs, ask: "When did we last work on Marta Quintero's unit?", dates: ["2026-05-09", "2025-04-18"]}
+- {id: job-quintero-es, lang: es, kind: jobs, ask: "¿Cuándo fue la última vez que trabajamos en la unidad de Marta Quintero?", dates: ["2026-05-09", "2025-04-18"]}
+- {id: job-bakery-en, lang: en, kind: jobs, ask: "What did we do on the furnace at Okafor Bakery, the NF80?", dates: ["2025-11-03"]}
+- {id: job-bakery-es, lang: es, kind: jobs, ask: "¿Qué hicimos con el horno NF80 de Okafor Bakery?", dates: ["2025-11-03"]}

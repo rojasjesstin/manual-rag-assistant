@@ -1,0 +1,13 @@
+sku,description,fits,unit,price
+CAP-455-440,Dual run capacitor 45+5 uF 440 V,"NV36, most 3 ton air conditioners",each,38.00
+CAP-355-440,Dual run capacitor 35+5 uF 440 V,most 2 ton air conditioners,each,34.00
+CAP-10-370,Blower run capacitor 10 uF 370 V,NF80 furnace blower,each,16.50
+CON-1P30-24,Contactor single pole 30 A 24 V coil,NV36,each,42.00
+FAN-15-NV,Outdoor fan motor 1/5 HP,NV36,each,185.00
+IGN-NF80,Hot surface igniter,NF80,each,54.00
+FLS-NF80,Flame sensor,NF80,each,24.00
+FLT-16251,Filter 16x25x1,NF80,each,9.75
+DRP-KM12,Drain pump,KM12 mini split,each,96.00
+REF-454B,Refrigerant R-454B,NV36,pound,48.00
+LAB-DIAG,Diagnostic visit,any job,visit,95.00
+LAB-HOUR,Labor,any job,hour,120.00

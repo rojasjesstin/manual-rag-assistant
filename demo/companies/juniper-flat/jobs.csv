@@ -1,0 +1,9 @@
+date,customer,address,equipment,serial,notes
+2025-04-18,Marta Quintero,18 Alder Ct,NV36,NV3625A0412,Spring tune-up. Rinsed coil. Capacitor read 44.1 and 4.9.
+2025-11-03,Okafor Bakery,402 Mill St,NF80,NF8024C1187,"No heat, code E4. Cleaned flame sensor, now 2.8 microamps."
+2026-01-22,Pell Dental,77 Harbor Ave Suite 3,KM12,KM1223B0090,Code E8. Drain was blocked. Replaced drain pump.
+2026-05-09,Marta Quintero,18 Alder Ct,NV36,NV3625A0412,"Not cooling. Capacitor swollen, replaced with 45+5. Customer asked about a maintenance plan."
+2026-06-14,Devon Ashby,9 Quarry Rd,NV36,NV3626A0055,"New install. 25 feet of line set, added 6 ounces."
+2026-07-30,Okafor Bakery,402 Mill St,NV36,NV3624A0920,Code E4 lockout. Outdoor coil packed with flour dust and lint. Cleaned.
+2026-10-12,Ruth Lindqvist,230 Fennel Ln,NF80,NF8025C0301,Furnace check. Igniter 62 ohms. New filter.
+2026-12-02,Pell Dental,77 Harbor Ave Suite 3,KM12,KM1223B0090,Yearly cleaning. Fan wheel cleaned.

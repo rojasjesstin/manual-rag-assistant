@@ -1,0 +1,8 @@
+# The photos are drawings with tilt, blur and grain. Real photos are not tested yet.
+- {id: plate-nv36, kind: photo, file: demo/photos/plate nv36.jpg, model: NV36-A2, manual: NV36}
+- {id: plate-nf80, kind: photo, file: demo/photos/plate nf80.jpg, model: NF80-U16, manual: NF80}
+- {id: plate-km12, kind: photo, file: demo/photos/plate km12.jpg, model: KM12-W1, manual: KM12}
+- {id: plate-unknown, kind: photo, file: demo/photos/plate unknown.jpg, model: NX99-T4, manual: ""}
+- {id: swollen-capacitor, kind: photo, file: demo/photos/swollen capacitor.jpg, part: capacitor, condition: swollen or leaking, page: NV36 5}
+- {id: cracked-igniter, kind: photo, file: demo/photos/cracked igniter.jpg, part: igniter, condition: cracked, page: NF80 4}
+- {id: garden, kind: photo, file: demo/photos/garden.jpg, other: true}

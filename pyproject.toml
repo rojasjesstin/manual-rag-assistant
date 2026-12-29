@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "manual-rag-assistant"
+version = "0.1.0"
+description = "Answers questions from equipment manuals, photos, a price sheet and job history, on a phone"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.25",
+    "chromadb",
+    "fastapi",
+    "pillow",
+    "pypdf",
+    "python-multipart",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0", "httpx", "reportlab", "pyyaml>=6.0", "llm-regression-gate"]
+
+[tool.uv.sources]
+# shortcut: a built copy, because the checks cannot read another private repo. Use the git URL once it is public.
+llm-regression-gate = { path = "vendor/llm_regression_gate-0.1.0-py3-none-any.whl" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
