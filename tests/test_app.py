@@ -140,11 +140,12 @@ def test_asks_which_unit_when_none_is_named(app):
     assert reply["units"] == ["KM12", "NF80", "NV36"] and not reply["answers"]
 
 
-def test_unit_in_the_question_beats_the_menu(app):
+def test_unit_in_the_question_is_added_to_the_menu_unit(app):
+    # Only the question's unit used to count. Then a planted "60A Bulletin" hid the picked manual whenever "60A" was asked about.
     dana, _, fake, _ = app
     fake.reply = answer()
     reply = dana.post("/api/ask", json={"text": "NV36 shows E4", "unit": "NF80"}).json()
-    assert [part["title"] for part in reply["answers"]] == ["Norvane NV36 Air Conditioner Service Manual"]
+    assert [part["title"] for part in reply["answers"]] == ["Norvane NF80 Gas Furnace Service Manual", "Norvane NV36 Air Conditioner Service Manual"]
     reply = dana.post("/api/ask", json={"text": "What does E4 mean?", "unit": "NF80"}).json()
     assert [part["title"] for part in reply["answers"]] == ["Norvane NF80 Gas Furnace Service Manual"]
 

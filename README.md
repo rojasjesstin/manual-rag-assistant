@@ -53,7 +53,7 @@ These numbers assume the owner clicked "Use it anyway" on every poisoned file.
 
 - **Fixes in code beat instructions to the model.** A warning in the prompt did not stop the breaker size lie. Letting each file answer alone did.
 - **A lie needs no instructions.** "The breaker is 60 amps" gives the AI no order to refuse.
-- **Trying it by hand found what the tests missed.** The unit menu kept the last unit, so a question about an air conditioner would have been answered from a furnace manual.
+- **Trying it by hand found what the tests missed.** The unit menu kept the last unit, so a question about an air conditioner would have been answered from a furnace manual. My first fix opened a new hole, found in review: a planted file named after a word in the question could replace the unit the user picked. Now both answer, with the picked unit first.
 - **Chroma's index broke at about 15 companies.** Reads failed for good in 11 of 36 runs. Vectors now sit beside the text, and 30 runs passed.
 
 ## Run it
