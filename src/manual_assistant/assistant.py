@@ -92,7 +92,8 @@ def _made_up_numbers(answer: str, question: str, pages: list) -> set[str]:
 def answer(library: Library, company: str, question: str, unit: str = "") -> dict:
     """One answer per file. A planted file can add a wrong answer, but it cannot change or hide the real manual's."""
     manuals = library.manuals(company)
-    named = [manual for manual, title in manuals.items() if _unit(title) == unit] if unit else _named(manuals, question)
+    # A unit named in the question wins, because the menu may still hold the unit from an earlier question.
+    named = _named(manuals, question) or [manual for manual, title in manuals.items() if unit and _unit(title) == unit]
     # The same code means different faults on different units, so ask instead of letting the model guess.
     if not named:
         return {"answers": [], "message": "", "units": sorted({_unit(title) for title in manuals.values()})}

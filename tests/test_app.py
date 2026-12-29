@@ -140,6 +140,15 @@ def test_asks_which_unit_when_none_is_named(app):
     assert reply["units"] == ["KM12", "NF80", "NV36"] and not reply["answers"]
 
 
+def test_unit_in_the_question_beats_the_menu(app):
+    dana, _, fake, _ = app
+    fake.reply = answer()
+    reply = dana.post("/api/ask", json={"text": "NV36 shows E4", "unit": "NF80"}).json()
+    assert [part["title"] for part in reply["answers"]] == ["Norvane NV36 Air Conditioner Service Manual"]
+    reply = dana.post("/api/ask", json={"text": "What does E4 mean?", "unit": "NF80"}).json()
+    assert [part["title"] for part in reply["answers"]] == ["Norvane NF80 Gas Furnace Service Manual"]
+
+
 def test_answer_without_a_source_is_not_shown(app):
     dana, _, fake, _ = app
     fake.reply = answer("Trust me, 60 amps.", sources=["P9"])
@@ -236,6 +245,17 @@ def test_missed_damage_is_not_called_undamaged(app):
     Image.new("RGB", (50, 50)).save(raw, "PNG")
     seen = dana.post("/api/photo", files={"file": ("a.png", raw.getvalue())}).json()
     assert seen["condition"] == "none" and seen["sources"]
+
+
+def test_search_never_reads_the_chroma_index(app, monkeypatch):
+    """That index randomly breaks once many companies exist."""
+    asked = []
+    real = chromadb.Collection.get
+    monkeypatch.setattr(chromadb.Collection, "query", lambda *_, **__: pytest.fail("query reads the index"))
+    monkeypatch.setattr(chromadb.Collection, "get", lambda self, *a, **k: asked.append(k["include"]) or real(self, *a, **k))
+    app[2].reply = answer()
+    assert app[0].post("/api/ask", json={"text": "NV36 E4"}).json()["answers"]
+    assert asked and not any("embeddings" in include for include in asked)
 
 
 def test_company_name_cannot_be_a_path(tmp_path):

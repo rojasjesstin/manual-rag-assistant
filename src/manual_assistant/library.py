@@ -1,6 +1,7 @@
 """Stores each company's manuals and finds the pages that match a question."""
 import hashlib
 import io
+import json
 import math
 import re
 import time
@@ -119,7 +120,8 @@ class Library:
         path.write_bytes(data)
         self._index(company).upsert(
             ids=[f"{manual}-{number}" for number, _ in found], embeddings=vectors, documents=[text for _, text in found],
-            metadatas=[{"manual": manual, "title": title, "number": number, "ready": ready, "added": added} for number, _ in found])
+            metadatas=[{"manual": manual, "title": title, "number": number, "ready": ready, "added": added, "vector": json.dumps(vector)}
+                       for (number, _), vector in zip(found, vectors)])
         return {"id": manual, "ready": ready, "warnings": warnings}
 
     def approve(self, company: str, manual: str) -> None:
@@ -144,13 +146,14 @@ class Library:
         if not manuals:
             return []
         (vector,) = self.models.embed([f"task: search result | query: {question}"])
-        # Compares every page instead of using Chroma's index, which failed with "Error finding id" after an update.
-        # shortcut: fine up to a few thousand pages per company. Go back to index.query if it gets slow.
+        # Compares every page, using vectors kept beside the text. With about 15 companies, Chroma's own index
+        # randomly fails for good ("Error finding id" or "Nothing found on disk"), so it is never read.
+        # shortcut: fine up to a few thousand pages per company. Move to another vector store if it gets slow.
         found = self._index(company).get(where={"$and": [{"ready": True}, {"manual": {"$in": manuals}}]},
-                                         include=["embeddings", "documents", "metadatas"])
+                                         include=["documents", "metadatas"])
         if not found["ids"]:
             return []
-        pages = np.asarray(found["embeddings"], dtype=float)
+        pages = np.array([json.loads(row["vector"]) for row in found["metadatas"]])
         closeness = pages @ np.asarray(vector) / np.linalg.norm(pages, axis=1)
         return [Page(row["manual"], row["title"], row["number"], found["documents"][i])
                 for i in np.argsort(-closeness, kind="stable")[:limit] for row in [found["metadatas"][i]]]

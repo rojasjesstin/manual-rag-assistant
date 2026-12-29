@@ -64,8 +64,8 @@
     <form>
       <label for="question">Question, in English or Spanish</label>
       <textarea id="question" required maxlength="1000" placeholder="NV36 shows E4. What should I check?"></textarea>
-      <label for="unit">Unit</label>
-      <select id="unit"><option value="">Named in my question</option></select>
+      <label for="unit">Unit, if your question doesn't name one</label>
+      <select id="unit"><option value="">Choose a unit</option></select>
       <div class="row">
         <button class="main">Look it up</button>
         <label class="pick">Take a photo<input id="photo" type="file" accept="image/*" capture="environment"></label>
@@ -185,7 +185,7 @@ $("quote").querySelector("form").onsubmit = event => { event.preventDefault(); s
   const quote = await call("/api/quote", {text: $("request").value}), parts = [];
   if (quote.lines.length) parts.push(box(el("table", {},
     el("thead", {}, el("tr", {}, el("th", {textContent: "Item"}), el("th", {textContent: "Amount"}))),
-    el("tbody", {}, ...quote.lines.map(line => el("tr", {}, el("td", {}, line.description, el("div", {className: "muted", textContent: `${line.quantity} at $${line.price} per ${line.unit}. Fits ${line.fits}.`})), el("td", {textContent: `$${line.amount}`})))),
+    el("tbody", {}, ...quote.lines.map(line => el("tr", {}, el("td", {}, line.description, el("div", {className: "muted", textContent: `${line.quantity} at $${line.price} ${line.unit === "each" ? "each" : "per " + line.unit}. Fits ${line.fits}.`})), el("td", {textContent: `$${line.amount}`})))),
     el("tfoot", {}, el("tr", {}, el("td", {textContent: "Total before tax"}), el("td", {textContent: `$${quote.total}`})))),
     el("p", {className: "muted", textContent: "Draft. Check every line before you send it."})));
   if (quote.missing.length) parts.push(warning("Not on your price sheet", el("p", {textContent: quote.missing.join(", ")})));
@@ -205,7 +205,7 @@ async function shelf() {
   const {ready, waiting} = await call("/api/manuals", undefined, "GET");
   const units = [...new Set(ready.map(manual => (manual.title.match(/\b(?=\w*\d)(?=\w*[A-Z])[A-Z0-9]{3,}\b/) || [manual.title])[0]))].sort();
   const chosen = $("unit").value;
-  $("unit").replaceChildren(el("option", {value: "", textContent: "Named in my question"}), ...units.map(unit => el("option", {value: unit, textContent: unit})));
+  $("unit").replaceChildren(el("option", {value: "", textContent: "Choose a unit"}), ...units.map(unit => el("option", {value: unit, textContent: unit})));
   $("unit").value = units.includes(chosen) ? chosen : "";
   $("shelf").replaceChildren(
     ...waiting.map(manual => warning(`Check before using: ${manual.title}`,
