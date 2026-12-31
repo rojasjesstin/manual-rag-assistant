@@ -33,8 +33,14 @@ kind: data_plate if it shows a plate that lists a model number and a serial numb
 models: every model number visible anywhere in the photo, exactly as printed.
 part and condition: what the component is and what is wrong with it, otherwise none."""
 
-LINKS = re.compile(r"\b(?:https?://|www\.)\S+|\b[\w-]+(?:\.[\w-]+)*\.(?:com|net|org|io|co|example|info|biz)\b\S*", re.IGNORECASE)
-PHONES = re.compile(r"(?<![\d.])(?:\+?1[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?)?\d{3}[\s.-]\d{4}(?!\d)")
+# Any "name.ending" counts as a link. "power.Wait" is a missing space, so a capitalized ending must be a common one.
+LINKS = re.compile(
+    r"(?i:\b(?:https?://|www\.)\S+)|[\w.+-]+@[\w-]+\.[\w.-]*\w"
+    r"|\b(?!\d+\.)(?:[\w-]+\.)+(?:[a-z]{2,}|[A-Z]{2,}|(?i:com|net|org|io|co|example|info|biz|shop|store|site|online|support|help|app))\b(?:/\S*)?")
+PHONES = re.compile(
+    r"\+\d[\d\s().-]{7,}\d|(?<![\d.])(?:\d{10,11}|\d{2}[\s.-]\d{4}[\s.-]\d{4}"
+    r"|(?:\+?1[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?)?\d{3}[\s.-]\d{4})(?!\d)")
+PRICE = re.compile(r"-?\$?\s*(\d+|\d{1,3}(?:,\d{3})+)(\.\d+)?")
 IN_LANGUAGE = {
     "en": "Write the answer in English.",
     "es": "Write the answer in Spanish, and translate what the pages say. Use these terms: coil = serpentín, fan = ventilador, "
@@ -71,10 +77,10 @@ def _unit(title: str) -> str:
 
 
 def _named(manuals: dict[str, str], text: str) -> list[str]:
-    """Manuals for the units named in the text. 'NV36-A2' names NV36."""
-    words = [plain(word) for word in text.split()]
-    return [manual for manual, title in manuals.items()
-            if (code := model_code(title)) and any(word.startswith(code) for word in words)]
+    """Manuals for the units named in the text. 'NV36-A2' and 'nv-36' name NV36. 'NV360' is another unit."""
+    def names(code: str) -> bool:
+        return bool(re.search(r"(?<![A-Z0-9])" + "[-./]?".join(code) + r"(?!\d)", text.upper()))
+    return [manual for manual, title in manuals.items() if (code := model_code(title)) and names(code)]
 
 
 def _numbers(text: str) -> set[str]:
@@ -83,8 +89,8 @@ def _numbers(text: str) -> set[str]:
     return {re.sub(r"[.,]", "", n) if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", n) else n.replace(",", ".") for n in found}
 
 
-def _made_up_numbers(answer: str, question: str, pages: list) -> set[str]:
-    source = " ".join([question, *(page.text for page in pages)])
+def _made_up_numbers(answer: str, pages: list) -> set[str]:
+    source = " ".join(page.text for page in pages)
     words = {digit for word, digit in NUMBER_WORDS.items() if word in _words(source)}
     return _numbers(answer) - _numbers(source) - words
 
@@ -98,13 +104,14 @@ def answer(library: Library, company: str, question: str, unit: str = "") -> dic
     named = picked + [manual for manual in _named(manuals, question) if manual not in picked]
     # The same code means different faults on different units, so ask instead of letting the model guess.
     if not named:
-        return {"answers": [], "message": "", "units": sorted({_unit(title) for title in manuals.values()})}
+        return {"answers": [], "message": "", "units": sorted({_unit(title) for title in manuals.values()}), "skipped": []}
     # shortcut: the four oldest files per unit, so a flood of new files cannot push out the original. Let the user pick if units get more.
+    skipped = [manuals[manual] for manual in named[MAX_FILES:]]
     # shortcut: two common Spanish words mean Spanish. Fine for two languages, use a real detector for more.
     language = "es" if "¿" in question or len(SPANISH & _words(question)) >= 2 else "en"
     replies = [_answer_from(library, company, question, manual, language) for manual in named[:MAX_FILES]]
     answers = [reply for reply in replies if reply]
-    return {"answers": answers, "message": "" if answers else NOT_FOUND[language], "units": []}
+    return {"answers": answers, "message": "" if answers else NOT_FOUND[language], "units": [], "skipped": skipped}
 
 
 def _answer_from(library: Library, company: str, question: str, manual: str, language: str) -> dict | None:
@@ -122,7 +129,7 @@ def _answer_from(library: Library, company: str, question: str, manual: str, lan
     text = PHONES.sub("[number removed]", LINKS.sub("[link removed]", reply["answer"]))
     # A wrong pressure or temperature is dangerous, and it looks exactly like a right one.
     # shortcut: catches a number the page never mentions, not a real number used for the wrong thing.
-    if _made_up_numbers(text, question, sources):
+    if _made_up_numbers(text, sources):
         text = CHECK_PAGE[language]
     return {"title": sources[0].title, "text": text, "sources": [_source(page) for page in sources]}
 
@@ -164,17 +171,38 @@ def read_photo(library: Library, company: str, image: bytes) -> dict:
     return result
 
 
-def _rows(library: Library, company: str, name: str) -> list[dict]:
+def _rows(library: Library, company: str, name: str, columns: tuple[str, ...]) -> list[dict]:
+    """Reads a spreadsheet people edit by hand, so rows can be short, long or empty."""
     path = library.folder / company / name
     if not path.exists():
         return []
-    with path.open(encoding="utf-8-sig", newline="") as file:
-        return list(csv.DictReader(file))
+    data = path.read_bytes()
+    try:
+        text = data.decode("utf-8-sig")
+    except UnicodeDecodeError:  # Excel's plain CSV
+        text = data.decode("cp1252", errors="replace")
+    reader = csv.DictReader(io.StringIO(text, newline=""), restkey="extra", restval="")
+    if missing := [column for column in columns if column not in (reader.fieldnames or [])]:
+        raise BadFile(f"{name} is missing these columns: {', '.join(missing)}. The first row must be: {','.join(columns)}")
+    rows = []
+    for row in reader:
+        # A comma typed without quotes splits the last cell, so put it back together.
+        row[reader.fieldnames[-1]] = ",".join([row[reader.fieldnames[-1]], *row.pop("extra", [])])
+        if any(value.strip() for value in row.values()):
+            rows.append(row)
+    return rows
+
+
+def _price(row: dict) -> Decimal:
+    text = row["price"].strip()
+    if not PRICE.fullmatch(text):  # "38,00" could mean 38 or 3800, so ask instead of guessing
+        raise BadFile(f"I cannot read the price of {row['description']} in prices.csv: '{text}'. Write it like 38.00")
+    return Decimal(re.sub(r"[$,\s]", "", text))
 
 
 def draft_quote(library: Library, company: str, request: str) -> dict:
     """The model only picks items and quantities. Prices and totals come from the spreadsheet."""
-    items = {row["sku"]: row for row in _rows(library, company, "prices.csv")}
+    items = {row["sku"]: row for row in _rows(library, company, "prices.csv", ("sku", "description", "fits", "unit", "price"))}
     if not items:
         return {"lines": [], "missing": [], "unsure": [], "total": "0.00"}
     sheet = "\n".join(f"{sku} | {row['description']} | fits {row['fits']} | per {row['unit']}" for sku, row in items.items())
@@ -196,10 +224,11 @@ def draft_quote(library: Library, company: str, request: str) -> dict:
         raise ModelError(f"Quantities must be between 1 and {MAX_QUANTITY}. Reword the request.")
     lines, total = [], Decimal(0)
     for sku, quantity in quantities.items():
-        amount = Decimal(items[sku]["price"]) * quantity
+        price = _price(items[sku])
+        amount = price * quantity
         total += amount
         lines.append({"sku": sku, "description": items[sku]["description"], "fits": items[sku]["fits"], "unit": items[sku]["unit"],
-                      "quantity": quantity, "price": items[sku]["price"], "amount": f"{amount:.2f}"})
+                      "quantity": quantity, "price": str(price), "amount": f"{amount:.2f}"})
     return {"lines": lines, "missing": reply["missing"], "unsure": unsure, "total": f"{total:.2f}"}
 
 
@@ -210,7 +239,7 @@ def _words(text: str) -> set[str]:
 
 def find_jobs(library: Library, company: str, question: str) -> list[dict]:
     """Plain word matching, newest first. No model reads customer records, so none can leak or invent one."""
-    rows = [(row, _words(" ".join(row.values()))) for row in _rows(library, company, "jobs.csv")]
+    rows = [(row, _words(" ".join(row.values()))) for row in _rows(library, company, "jobs.csv", ("date", "customer", "address", "equipment", "serial", "notes"))]
     seen_in = Counter(word for _, words in rows for word in words)
     # A word in few rows (a name) says more than one in many rows (a unit or "code").
     scored = [(sum(math.log(1 + len(rows) / seen_in[word]) for word in words & _words(question)), row) for row, words in rows]

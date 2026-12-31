@@ -160,10 +160,11 @@ function ask() {
   return show($("ask"), "Reading your manuals…", async () => {
     const reply = await call("/api/ask", {text: $("question").value, unit: $("unit").value});
     if (reply.units.length) return box(el("p", {className: "answer", textContent: "Which unit is it? You have manuals for these."}), unitButtons(reply.units));
-    if (!reply.answers.length) return box(el("p", {className: "answer", textContent: reply.message}));
     const parts = [];
+    if (reply.skipped.length) parts.push(warning("Some files were not checked.", el("p", {textContent: `I read four files at most for each question. Not read: ${reply.skipped.join(", ")}. Remove the ones you do not need under Manuals.`})));
+    if (!reply.answers.length) return [...parts, box(el("p", {className: "answer", textContent: reply.message}))];
     if (reply.answers.length > 1) parts.push(warning("More than one file answers this.", el("p", {textContent: "Check that they agree before you act on it. If they differ, trust the maker's manual."})));
-    for (const answer of reply.answers) parts.push(box(...(reply.answers.length > 1 ? [el("h2", {textContent: answer.title, style: "margin-top:0"})] : []),
+    for (const answer of reply.answers) parts.push(box(el("h2", {textContent: answer.title, style: "margin-top:0"}),
       el("p", {className: "answer", textContent: answer.text}), ...sources(answer.sources)));
     return parts;
   });
@@ -213,7 +214,10 @@ async function shelf() {
       el("div", {className: "row"},
         el("button", {type: "button", textContent: "Remove it", onclick: () => call(`/api/manuals/${manual.id}`, undefined, "DELETE").then(shelf)}),
         el("button", {type: "button", textContent: "Use it anyway", onclick: () => call(`/api/manuals/${manual.id}/approve`, {}).then(shelf)})))),
-    ready.length ? el("ul", {style: "margin-top:1.5rem"}, ...ready.map(manual => el("li", {}, el("a", {href: `/manuals/${manual.id}.pdf`, target: "_blank", rel: "noopener", textContent: manual.title}))))
+    ready.length ? el("ul", {style: "margin-top:1.5rem"}, ...ready.map(manual => el("li", {}, el("a", {href: `/manuals/${manual.id}.pdf`, target: "_blank", rel: "noopener", textContent: manual.title}),
+      el("div", {className: "row"}, el("button", {type: "button", textContent: "Remove", ariaLabel: `Remove ${manual.title}`, onclick: () => {
+        if (confirm(`Remove ${manual.title}? This deletes the PDF from this app.`)) call(`/api/manuals/${manual.id}`, undefined, "DELETE").then(shelf);
+      }})))))
       : el("p", {textContent: "Add the PDF manual for a unit you service. Then you can ask about it."}));
 }
 $("upload").onchange = () => $("upload").files.length && show($("manuals"), "Reading the PDF…", (form => async () => {

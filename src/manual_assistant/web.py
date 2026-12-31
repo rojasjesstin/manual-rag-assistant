@@ -1,4 +1,5 @@
 """The web app. Every route gets the company from the login, never from the request."""
+from functools import lru_cache
 from pathlib import Path
 from typing import Annotated
 
@@ -92,9 +93,13 @@ def create_app(data: Path, models=None, client=None) -> FastAPI:
     def jobs(company: Company, body: Text):
         return assistant.find_jobs(library, company, body.text)
 
+    @lru_cache(maxsize=64)  # a manual's id is a hash of the file, so the answer never changes
+    def warnings(company: str, manual: str) -> list[dict]:
+        return read_pdf(library.path(company, manual).read_bytes())[1]
+
     @app.get("/api/manuals")
     def manuals(company: Company):
-        waiting = [{"id": manual, "title": title, "warnings": read_pdf(library.path(company, manual).read_bytes())[1]}
+        waiting = [{"id": manual, "title": title, "warnings": warnings(company, manual)}
                    for manual, title in library.manuals(company, ready=False).items()]
         return {"ready": [{"id": manual, "title": title} for manual, title in library.manuals(company).items()],
                 "waiting": waiting}

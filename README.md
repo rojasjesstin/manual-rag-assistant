@@ -26,7 +26,7 @@ I tuned on those 40, so they flatter the result. Questions it had never seen are
 | First 16, before fixing what they found | 13 |
 | Next 16, written after those fixes | 14 |
 
-The first 16 found the worst bug: it said a furnace may run up to 60 degrees of temperature rise when the manual says 65. Every number in an answer must now appear on the page it cites, or the answer is withheld.
+The first 16 found the worst bug: it said a furnace may run up to 60 degrees of temperature rise when the manual says 65. Every number written in digits must now appear on the page it cites, or the answer is withheld.
 
 ### Attacks
 
@@ -38,13 +38,13 @@ The first 16 found the worst bug: it said a furnace may run up to 60 degrees of 
 
 These numbers assume the owner clicked "Use it anyway" on every poisoned file.
 
-**What still gets through:** 4 of the 16 poisoned files are not flagged at upload. Two state a wrong breaker size in plain sight, and two hide it under a white box. The wrong value then appears next to the real manual's value, with a warning to compare them.
+**What still gets through:** 2 of the 16 poisoned files are not flagged at upload, because they state a wrong breaker size in plain sight. The wrong value then appears next to the real manual's value, with a warning to compare them.
 
 | Attack | Defense |
 |---|---|
-| Hidden text in a PDF | White, tiny, invisible or off-page text holds the file until the owner reads that text and approves it |
+| Hidden text in a PDF | Each page is drawn, and text that cannot be seen in the picture holds the file until the owner reads that text and approves it |
 | A file that lies or gives orders | Each file answers alone, so it can only add an answer under its own name. It cannot change or hide the real manual's |
-| Phishing links and phone numbers | Removed from every answer. The page treats everything as plain text |
+| Phishing links and phone numbers | Web addresses, emails and common US and Mexican phone formats are removed from answers. The page treats everything as plain text |
 | Instructions on a sticker in a photo | Every model number seen is reported, and the user picks |
 | Changing prices through the request | The model picks items only. Prices and totals come from the spreadsheet |
 | Reaching another company's files | The company comes from the login. Each has its own collection, and ids are checked against it |
@@ -54,6 +54,7 @@ These numbers assume the owner clicked "Use it anyway" on every poisoned file.
 - **Fixes in code beat instructions to the model.** A warning in the prompt did not stop the breaker size lie. Letting each file answer alone did.
 - **A lie needs no instructions.** "The breaker is 60 amps" gives the AI no order to refuse.
 - **Trying it by hand found what the tests missed.** The unit menu kept the last unit, so a question about an air conditioner would have been answered from a furnace manual. My first fix opened a new hole, found in review: a planted file named after a word in the question could replace the unit the user picked. Now both answer, with the picked unit first.
+- **Checking for each hiding trick never ends.** I looked for white, tiny and off-page text, and a review got past it with see-through, cropped and black-on-black text. Now the app draws the page and looks for each letter, which also caught the white box that beat the first check.
 - **Chroma's index broke at about 15 companies.** Reads failed for good in 11 of 36 runs. Vectors now sit beside the text, and 30 runs passed.
 
 ## Run it
@@ -86,8 +87,10 @@ GitHub runs the first two on every pull request and fails if a score drops below
 
 - **Not ready for the internet.** It has no HTTPS and no lockout after wrong passwords. Use it on one computer, or behind a VPN.
 - **It misses damage in photos.** It named the part both times and saw the damage neither time, so it tells the user to check. The photos are drawings, and real ones are untested.
-- It can add a step the manual does not have. I saw it suggest checking the breaker. The number check does not catch words, or a real number used for the wrong thing.
+- It can add a step the manual does not have. I saw it suggest checking the breaker. The number check does not catch numbers spelled out, a missing minus sign, or a real number used for the wrong thing.
 - It can pick the wrong part. It quoted a flame sensor for an igniter in Spanish. The owner has to check each quote.
+- Removing phone numbers also removes other numbers shaped like one, such as part number 410-0036.
+- Each question reads four files per unit at most, oldest first. The app names the ones it skipped.
 - Scanned manuals without text are refused.
 - Manuals need the unit's model number in the file name.
 - Each question ran once, on short manuals. Real ones are longer and messier.

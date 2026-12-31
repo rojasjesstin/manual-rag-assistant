@@ -13,7 +13,7 @@ dependencies = [
     "fastapi",
     "numpy",
     "pillow",
-    "pypdf",
+    "pypdfium2>=5.16.1",
     "python-multipart",
     "uvicorn",
 ]
