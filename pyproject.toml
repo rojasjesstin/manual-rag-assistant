@@ -7,6 +7,7 @@ name = "manual-rag-assistant"
 version = "0.1.0"
 description = "Answers questions from equipment manuals, photos, a price sheet and job history, on a phone"
 requires-python = ">=3.12"
+license = "MIT"
 dependencies = [
     "anthropic>=2.25",
     "chromadb",
