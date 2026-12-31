@@ -1109,19 +1109,10 @@ wheels = [
 [[package]]
 name = "llm-regression-gate"
 version = "0.1.0"
-source = { path = "vendor/llm_regression_gate-0.1.0-py3-none-any.whl" }
+source = { git = "https://github.com/rojasjesstin/llm-regression-gate#d240ce937fd23d3aa04baab19ac16f3427428ff8" }
 dependencies = [
     { name = "anthropic" },
     { name = "pyyaml" },
-]
-wheels = [
-    { filename = "llm_regression_gate-0.1.0-py3-none-any.whl", hash = "sha256:eb7e42a16147cc257e7693f414fd56ac93bb902bd41eaf2d0666d9d86ff45a49" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "anthropic", specifier = ">=2.25" },
-    { name = "pyyaml", specifier = ">=6.0" },
 ]
 
 [[package]]
@@ -1163,7 +1154,7 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "httpx" },
-    { name = "llm-regression-gate", path = "vendor/llm_regression_gate-0.1.0-py3-none-any.whl" },
+    { name = "llm-regression-gate", git = "https://github.com/rojasjesstin/llm-regression-gate" },
     { name = "pytest", specifier = ">=8.0" },
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "reportlab" },
