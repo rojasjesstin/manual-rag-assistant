@@ -10,13 +10,7 @@ I built it, attacked it, and fixed what broke. The company, customers, equipment
 
 **Built with** Python, FastAPI, Chroma, PDFium and Ollama (qwen3:8b, qwen3-vl:4b, embeddinggemma), tested with pytest and GitHub Actions.
 
-```mermaid
-flowchart LR
-    Q[Question<br>about a unit] --> F1[Real manual,<br>on its own] --> C{Every number<br>on the page?}
-    Q --> F2[Planted file,<br>on its own] --> C
-    C -->|yes| O[One answer per file,<br>with its page]
-    C -->|no| W[Withheld]
-```
+<img src="docs/how%20it%20works.svg" width="100%" alt="How it works: a question about a unit goes to the real manual and to a planted file, each on its own. Every number must be on the page. Then you get one answer per file, with its page.">
 
 **The main idea:** most RAG systems mix pages from every file into one prompt, so one poisoned page can rewrite the answer. Here each file answers alone. A planted file can add an answer under its own name, but it cannot change or hide the real one.
 
