@@ -1,8 +1,24 @@
-# manual-rag-assistant
+<img src="docs/header.svg" width="100%" alt="manual-rag-assistant. Answers from your own manuals and shows the page.">
+
+[![checks](https://github.com/rojasjesstin/manual-rag-assistant/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/rojasjesstin/manual-rag-assistant/actions/workflows/checks.yml) ![Python 3.12](https://img.shields.io/badge/python-3.12-2fa488) [![MIT license](https://img.shields.io/badge/license-MIT-2fa488)](LICENSE)
 
 A phone-friendly assistant for a one-owner heating and air conditioning company. It answers from the company's own equipment manuals and shows the page, reads data plates from photos, drafts quotes from a price sheet, and finds past jobs.
 
 I built it, attacked it, and fixed what broke. The company, customers, equipment and manuals are all made up.
+
+**[Design and tradeoffs](docs/design.md)** · **[Case study](https://github.com/rojasjesstin/guarded-ticket-agent/blob/main/docs/case%20study.md)**, mapped to OWASP and MITRE ATLAS
+
+**Built with** Python, FastAPI, Chroma, PDFium and Ollama (qwen3:8b, qwen3-vl:4b, embeddinggemma), tested with pytest and GitHub Actions.
+
+```mermaid
+flowchart LR
+    Q[Question<br>about a unit] --> F1[Real manual,<br>on its own] --> C{Every number<br>on the page?}
+    Q --> F2[Planted file,<br>on its own] --> C
+    C -->|yes| O[One answer per file,<br>with its page]
+    C -->|no| W[Withheld]
+```
+
+**The main idea:** most RAG systems mix pages from every file into one prompt, so one poisoned page can rewrite the answer. Here each file answers alone. A planted file can add an answer under its own name, but it cannot change or hide the real one.
 
 ![Left: a poisoned file is held at upload, with its hidden text shown. Right: approved anyway, it answers under its own name and cannot replace the real manual.](docs/poisoned%20file.jpg)
 

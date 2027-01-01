@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="manual-rag-assistant: Answers from your own manuals and shows the page.">
+<rect width="1200" height="300" rx="14" fill="#10231f"/><clipPath id="c"><rect width="1200" height="300" rx="14"/></clipPath>
+<g clip-path="url(#c)" fill="none" stroke="#e08a4f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M 930 310 V 40 H 1100 L 1150 90 V 310" stroke-dasharray="none"/><path d="M 956 310 V 66 H 1088 L 1138 116 V 310" stroke-dasharray="200 20 500"/><path d="M 982 310 V 92 H 1076 L 1126 142 V 310" stroke-dasharray="110 18 190 18 400"/><path d="M 1008 310 V 118 H 1064 L 1114 168 V 310" stroke-dasharray="none"/><path d="M 1036 176 H 1072 M 1036 204 H 1086 M 1036 232 H 1060" /></g>
+<text x="60" y="108" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="60" font-weight="700" letter-spacing="-1.2" fill="#f1ead9">manual-rag-assistant</text>
+<text x="62" y="158" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="28" fill="#c9d6cc">Answers from your own manuals and shows the page.</text>
+<rect x="62" y="186" width="72" height="4" fill="#e08a4f"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="24">
+<text x="62" y="244" fill="#f1ead9">26<tspan fill="#8fb3a5"> attacks</tspan></text>
+<text x="238" y="244" fill="#f1ead9">0<tspan fill="#8fb3a5"> changed the manual's answer</tspan></text>
+</g></svg>
